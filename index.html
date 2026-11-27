@@ -35,25 +35,26 @@ body{
 .cornice{width:100%;max-width:calc(100svh * 16 / 9);overflow:hidden;position:relative;flex:none}
 .scena{position:relative;width:100%;aspect-ratio:1920/1080;transition:filter .8s}
 .scena > img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-/* luna piena (accendendo la luna lo spicchio diventa tondo) */
+/* giorno: toccando la luna la notte sfuma nel giorno e compare il sole */
 .scena{container-type:inline-size}
-.luna-piena{position:absolute;left:33.89%;top:17.12%;width:5.52%;aspect-ratio:1;border-radius:50%;pointer-events:none;
-  transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity 1.4s ease, transform 1.4s cubic-bezier(.3,1.4,.5,1);
-  background:
-    radial-gradient(circle at 30% 56%, rgba(196,184,240,.55) 0 7%, transparent 8.5%),
-    radial-gradient(circle at 41% 71%, rgba(196,184,240,.45) 0 9%, transparent 10.5%),
-    radial-gradient(circle at 23% 40%, rgba(196,184,240,.4) 0 4.5%, transparent 6%),
-    radial-gradient(circle at 63% 36%, rgba(196,184,240,.35) 0 6%, transparent 7.5%),
-    radial-gradient(circle at 70% 66%, rgba(196,184,240,.3) 0 4.5%, transparent 6%),
-    radial-gradient(circle at 38% 34%, #fdfbff 0%, #f0e9fe 45%, #e3d9fb 100%);
-  box-shadow:0 0 1.6cqw .5cqw rgba(232,222,255,.75), 0 0 5cqw 1.5cqw rgba(190,175,255,.35)}
-.scena.luna-on .luna-piena{opacity:1;transform:translate(-50%,-50%) scale(1)}
-
-/* luna: chiaro di luna */
-.lunare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s;mix-blend-mode:screen;
-  background:radial-gradient(30% 45% at 33.6% 17%, rgba(225,215,255,.55), rgba(160,150,255,.12) 55%, transparent 80%)}
-.scena.luna-on .lunare{opacity:1}
-.scena.luna-on > img,.scena.luna-on #case{filter:brightness(1.12) saturate(1.08)}
+.scena > img.sfondo-giorno{opacity:0;transition:opacity 1.4s ease}
+.scena.giorno-on > img.sfondo-giorno{opacity:1}
+.sole{position:absolute;left:33.89%;top:17.12%;width:6.4%;aspect-ratio:1;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.4) rotate(-40deg);opacity:0;transition:opacity 1.2s ease .2s, transform 1.6s cubic-bezier(.3,1.4,.5,1) .2s}
+.scena.giorno-on .sole{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.sole .raggi{position:absolute;inset:-48%;border-radius:50%;animation:ruotaSole 60s linear infinite;
+  background:repeating-conic-gradient(from 0deg, rgba(255,226,120,.55) 0 6deg, transparent 6deg 22.5deg);
+  -webkit-mask-image:radial-gradient(circle, #000 34%, transparent 70%);mask-image:radial-gradient(circle, #000 34%, transparent 70%)}
+.sole .disco{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 40% 38%, #fffdf0 0%, #fff3a8 38%, #ffe25a 72%, #ffcf3d 100%);
+  box-shadow:0 0 2cqw .8cqw rgba(255,232,140,.85), 0 0 7cqw 3cqw rgba(255,214,110,.35)}
+@keyframes ruotaSole{to{transform:rotate(360deg)}}
+body{transition:background-color 1.2s}
+body.giorno,html:has(body.giorno){background-color:#cfe6fa}
+body.giorno .ruota{color:#3b4a7a}
+body.giorno .btn{color:#3b425b;border-color:rgba(59,66,91,.3);background:rgba(255,255,255,.35)}
+body.giorno .btn.attivo{background:var(--oro)}
+body.giorno .fiocco{box-shadow:0 0 3px 1px rgba(90,120,180,.45)}
 #case{transition:filter 1s}
 .scena > img{transition:filter 1s}
 
@@ -137,7 +138,9 @@ body{
 .attiva .ico .barra{opacity:0}
 .attiva .ico .anello,.attiva:hover .ico .anello{stroke:#b9b8ef}
 .attiva .ico-neve .blu{fill:#fff;filter:url(#bagliore)}
-.attiva .ico-luna .blu{fill:#f1eeff;filter:url(#bagliore)}
+.ico-luna .sole-ico{display:none}
+.attiva .ico-luna .blu{display:none}
+.attiva .ico-luna .sole-ico{display:inline;filter:url(#bagliore)}
 .attiva .ico-luci .blu{fill:#ffd84a;filter:url(#bagliore)}
 .attiva .ico-luci .filo{stroke:#fff6cc}
 /* sull'immagine lo stato Off è già disegnato: il vettoriale compare solo in Hover / On */
@@ -308,17 +311,17 @@ body{
 <div class="cornice">
   <div class="scena" id="scena">
     <img src="sfondo.jpg" alt="Villaggio innevato di notte con 24 casette numerate">
-    <div class="luna-piena"></div>
+    <img class="sfondo-giorno" src="giorno/sfondo-giorno.jpg" alt="" loading="lazy">
+    <div class="sole"><i class="raggi"></i><i class="disco"></i></div>
     <div id="case"></div>
     <img class="ghirlanda a" src="luci-a.png" alt="">
     <img class="ghirlanda b" src="luci-b.png" alt="">
-    <div class="lunare"></div>
     <div id="comignoli"></div>
     <div class="neve" id="neve"></div>
     <div id="caselle"></div>
     <button class="icona" data-tipo="neve" style="left:4.583%;top:91.85%"  aria-label="Neve" aria-pressed="false"></button>
     <button class="icona" data-tipo="luci" style="left:10%;top:91.85%"     aria-label="Luci" aria-pressed="false"></button>
-    <button class="icona" data-tipo="luna" style="left:15.417%;top:91.85%" aria-label="Chiaro di luna" aria-pressed="false"></button>
+    <button class="icona" data-tipo="luna" style="left:15.417%;top:91.85%" aria-label="Giorno / notte" aria-pressed="false"></button>
     <button class="bonus" id="btnBonus" aria-label="Bonus"></button>
   </div>
 </div>
@@ -331,7 +334,7 @@ body{
 <div class="barra">
   <button class="ico-btn" data-tipo="neve" aria-label="Neve" aria-pressed="false"></button>
   <button class="ico-btn" data-tipo="luci" aria-label="Luci" aria-pressed="false"></button>
-  <button class="ico-btn" data-tipo="luna" aria-label="Chiaro di luna" aria-pressed="false"></button>
+  <button class="ico-btn" data-tipo="luna" aria-label="Giorno / notte" aria-pressed="false"></button>
   <button class="pill-bonus solo-mobile" id="mBonus">BONUS</button>
   <button class="scarica" id="btnInstalla" hidden>
     <img src="icona-192.png" alt="" class="scarica-ico">
@@ -446,6 +449,16 @@ function giornoOggi(){
 }
 
 const pct = (x, y, w, h) => `left:${x/19.2}%;top:${y/10.8}%;width:${w/19.2}%;height:${h/10.8}%`;
+// di giorno le luci delle case, le porticine e le ghirlande usano la versione diurna (cartella giorno/)
+function immaginiGiorno(){
+  const g = typeof stato !== 'undefined' && stato.luna;
+  document.querySelectorAll('.scena img.ghirlanda, #case img.finestre, #case img.anta').forEach(i => {
+    if (!i.dataset.notte) i.dataset.notte = i.getAttribute('src');
+    const n = i.dataset.notte, giorno = /^(luci\/|case\/anta|luci-)/.test(n) ? 'giorno/' + n : n;
+    const voluto = g ? giorno : n;
+    if (i.getAttribute('src') !== voluto) i.setAttribute('src', voluto);
+  });
+}
 function disegnaCase(){
   const box = $('case'); box.innerHTML = '';
   for (let n = 1; n <= 24; n++){
@@ -487,6 +500,7 @@ function illumina(n, on){
 
 function disegna(){
   disegnaCase();
+  immaginiGiorno();
   const box = $('caselle'); box.innerHTML = '';
   for (let n = 1; n <= 24; n++){
     const [x,y] = POS[n];
@@ -600,7 +614,7 @@ function creaNeve(){
 const DISEGNO = {
   neve: [[26,21],[40,19],[54,23],[17,33],[31,32],[46,33],[61,36],[23,47],[37,45],[52,49],[64,52],[29,60],[44,62],[57,63],[15,51]]
           .map(([x,y],i) => `<circle class="blu" cx="${x}" cy="${y}" r="${i%4===3 ? 2.6 : 3.2}"/>`).join(''),
-  luna: `<path class="blu" d="M46 21 A19 19 0 1 0 60 49 A15.5 15.5 0 1 1 46 21 Z"/>`,
+  luna: `<path class="blu" d="M46 21 A19 19 0 1 0 60 49 A15.5 15.5 0 1 1 46 21 Z"/><g class="sole-ico"><g stroke="#ffd84a" stroke-width="3.4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=Math.PI*a/180;return `<line x1="${40+17*Math.cos(r)}" y1="${40+17*Math.sin(r)}" x2="${40+24*Math.cos(r)}" y2="${40+24*Math.sin(r)}"/>`}).join("")}</g><circle cx="40" cy="40" r="12" fill="#ffe94f"/></g>`,
   luci: `<path class="blu" d="M40 15 C29 15 22.5 23.5 22.5 32 C22.5 39 27 43 30.5 48 L31 52 L49 52 L49.5 48 C53 43 57.5 39 57.5 32 C57.5 23.5 51 15 40 15Z"/>
          <path class="filo" d="M35.5 51 L35.5 41 M44.5 51 L44.5 41 M35.5 41 C32 37 36 33.5 38 37 C39 33.5 41 33.5 42 37 C44 33.5 48 37 44.5 41"/>
          <rect class="base" x="31.5" y="54" width="17" height="11" rx="2.5"/>
@@ -621,13 +635,15 @@ document.querySelectorAll('[data-tipo]').forEach(b => b.innerHTML = svgIcona(b.d
 
 // interruttori
 const stato = Object.assign({neve:false, luci:false, luna:false}, mem.get('opzioni', {}));
-const MSG = {neve:['Nevica! ❄️','Neve spenta'], luci:['Luci accese 💡','Luci spente'], luna:['Luna piena 🌕','Torna lo spicchio 🌙']};
+const MSG = {neve:['Nevica! ❄️','Neve spenta'], luci:['Luci accese 💡','Luci spente'], luna:['Buongiorno! ☀️','Torna la notte 🌙']};
 function applica(){
   $('neve').style.display = stato.neve ? '' : 'none';
   if (stato.neve && !$('neve').children.length) creaNeve();
   scena.classList.toggle('luci-on', stato.luci);
   document.body.classList.toggle('luci-on', stato.luci);
-  scena.classList.toggle('luna-on', stato.luna);
+  scena.classList.toggle('giorno-on', stato.luna);
+  document.body.classList.toggle('giorno', stato.luna);
+  immaginiGiorno();
   document.querySelectorAll('[data-tipo]').forEach(b => {
     const on = !!stato[b.dataset.tipo];
     b.classList.toggle('attiva', on); b.setAttribute('aria-pressed', on);
