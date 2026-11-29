@@ -235,10 +235,10 @@ body{
 .bonus-testo{position:absolute;left:10%;right:10%;top:35.5%;bottom:10%;display:flex;flex-direction:column;align-items:center;
   text-align:center;text-transform:uppercase;font-family:'Jost',sans-serif;animation:posterIn .6s ease .25s both}
 .bonus-testo h3{font-weight:700;font-size:3.55cqw;line-height:1.1;color:#3b425b;letter-spacing:.012em;margin:0 0 3cqw}
-.bonus-testo ul{list-style:none;margin:0;padding:0}
-.bonus-testo li,.bonus-testo p{font-weight:600;font-size:1.72cqw;line-height:2.3cqw;color:#7a8ed4;letter-spacing:.02em;margin:0}
+.bonus-testo p{font-weight:600;font-size:2.3cqw;line-height:3.2cqw;color:#7a8ed4;letter-spacing:.02em;margin:0}
+.bonus-testo .titoli span{white-space:nowrap}          /* si va a capo solo tra un titolo e l'altro */
 .bonus-testo p b{color:#6a7fcf;font-weight:700}
-.bonus-testo .att{font-weight:700;font-size:2.05cqw;margin-top:1.6cqw;line-height:2.5cqw}
+.bonus-testo .att{font-weight:700;margin-top:2.4cqw}
 .bonus-testo u{text-underline-offset:.35cqw;text-decoration-thickness:.18cqw}
 .chiudi{position:absolute;left:48.83%;top:95.7%;width:6.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   border:none;background:transparent;cursor:pointer;transition:transform .2s}
@@ -529,10 +529,10 @@ function mostra(g, etichetta, numero){
     $('numB').textContent = ''; $('titoloB').textContent = ''; $('testoB').textContent = '';
     $('mediaB').innerHTML = `<div class="bonus-testo">
       <h3>${g.titolo}</h3>
-      <ul>${g.lista.map(t => `<li>${t}</li>`).join('')}</ul>
+      <p class="titoli">${g.lista.map(t => `<span>${t}</span>`).join(', ')}</p>
       <p class="att"><u>Attenzione!!!</u></p>
       <p>${g.attenzione}</p>
-      <ul>${g.alternative.map(t => `<li>${t}</li>`).join('')}</ul>
+      <p class="titoli">${g.alternative.map(t => `<span>${t}</span>`).join(', ')}</p>
     </div>`;
     $('velo').classList.add('visibile'); $('chiudi').focus();
     const b = $('biglietto'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
