@@ -1,5 +1,5 @@
 // Funzionamento offline + aggiornamenti sicuri
-const CACHE = 'avvento-v16';
+const CACHE = 'avvento-v17';
 const FILES = [
  "./",
  "apple-touch-icon.png",
