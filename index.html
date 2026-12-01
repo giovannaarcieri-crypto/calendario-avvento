@@ -54,7 +54,7 @@ body{
   background:radial-gradient(30% 45% at 33.6% 17%, rgba(225,215,255,.55), rgba(160,150,255,.12) 55%, transparent 80%)}
 .scena.luna-on .lunare{opacity:1}
 .scena.luna-on > img,.scena.luna-on #case{filter:brightness(1.12) saturate(1.08)}
-#case{transition:filter 1s}
+#case{position:absolute;inset:0;pointer-events:none;transition:filter 1s}   /* a tutta scena: col filtro della luna le luci restano al loro posto */
 .scena > img{transition:filter 1s}
 
 /* lucine sulle ghirlande (lampadina): due combinazioni che si alternano */
@@ -90,7 +90,7 @@ body{
 #case > *{position:absolute}
 .finestre{opacity:0;transition:opacity .8s ease .4s;pointer-events:none}
 .accesa .finestre,.finestre.accesa{opacity:1}
-.porta{perspective:220px;cursor:pointer}
+.porta{perspective:220px;cursor:pointer;pointer-events:auto}
 .porta img{position:absolute;display:block;pointer-events:none}
 .porta .luce{opacity:0;transition:opacity .35s ease .1s}
 .porta .anta{left:0;top:0;width:100%;height:100%;transform-origin:left center;
@@ -144,6 +144,9 @@ body{
 .icona .ico{opacity:0;transition:opacity .2s}
 .icona:hover .ico,.icona:focus-visible .ico,.icona.attiva .ico{opacity:1}
 .icona:focus{outline:none}
+.icona.sempre .ico,.icona.sempre:not(.attiva):hover .ico{opacity:1}   /* la nota non è disegnata sullo sfondo: si vede sempre */
+.attiva .ico-musica .blu{fill:#fff;filter:url(#bagliore)}
+.ico line.barra{display:inline!important}   /* la sbarra dell'icona non è la barra dei pulsanti mobile */
 /* pulsanti icona per mobile */
 .ico-btn{display:none;width:52px;height:52px;border:none;background:none;padding:0;cursor:pointer;border-radius:50%}
 .bonus{position:absolute;left:89%;top:89.8%;width:8.9%;height:6.8%;border-radius:999px;border:none;background:transparent;cursor:pointer}
@@ -228,8 +231,22 @@ body{
 @keyframes posterIn{from{opacity:0;transform:scale(.92)}}
 .biglietto .tile{position:absolute;left:34.22%;top:36.91%;width:31.77%;aspect-ratio:1;display:grid;place-items:center;
   background:#fff;border-radius:2%;font-size:14cqw}
-.biglietto h2{position:absolute;left:15%;right:15%;top:84.2%;transform:translateY(-50%);text-align:center;
+.biglietto h2{position:absolute;left:15%;right:15%;top:82.3%;transform:translateY(-50%);text-align:center;
   font:700 3.25cqw/1.15 'Jost',sans-serif;color:#3b425b;text-transform:uppercase;letter-spacing:.015em;margin:0}
+.biglietto .dove{position:absolute;left:8%;right:8%;top:88.4%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:.9cqw;font-family:'Jost',sans-serif;animation:posterIn .6s ease .45s both}
+.biglietto .dove .lab{font-weight:600;font-size:1.75cqw;color:#7a8ed4;text-transform:uppercase;letter-spacing:.05em;margin-right:.3cqw}
+.biglietto .dove .pill{font-weight:700;font-size:1.8cqw;line-height:1;color:#3b425b;background:#dfe4fb;border-radius:99px;padding:.75cqw 1.5cqw;
+  box-shadow:inset 0 0 0 1px rgba(122,142,212,.25)}
+.biglietto .dove a.jw{font-weight:600;font-size:1.6cqw;color:#7a8ed4;text-decoration:none;border-bottom:1px solid rgba(122,142,212,.5);margin-left:.4cqw}
+.biglietto .dove a.jw:hover{color:#3b425b}
+@container (max-width:520px){
+  .biglietto h2{top:81.4%}
+  .biglietto .dove{gap:5px;left:5%;right:5%;top:87.6%}
+  .biglietto .dove .lab{display:none}
+  .biglietto .dove .pill{font-size:10px;padding:4px 8px}
+  .biglietto .dove a.jw{font-size:9.5px}
+}
 .biglietto .testo{position:absolute;left:12%;right:12%;top:89%;text-align:center;font:500 2.2cqw/1.3 'Jost',sans-serif;color:#5a6080}
 /* bonus: elenco suggerimenti */
 .bonus-testo{position:absolute;left:10%;right:10%;top:35.5%;bottom:10%;display:flex;flex-direction:column;align-items:center;
@@ -242,6 +259,17 @@ body{
 .bonus-testo u{text-underline-offset:.35cqw;text-decoration-thickness:.18cqw}
 .chiudi{position:absolute;left:48.83%;top:95.7%;width:6.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   border:none;background:transparent;cursor:pointer;transition:transform .2s}
+/* bigliettino dei film: cornice allungata di 50px (cornice-lunga.png, 938×795) per far respirare le piattaforme */
+.biglietto:not(.is-bonus){width:min(600px,94vw,calc(90vh * 938 / 795));aspect-ratio:938/795}
+.biglietto:not(.is-bonus) .num{top:14.34%}
+.biglietto:not(.is-bonus) .poster,.biglietto:not(.is-bonus) .tile{top:34.59%}
+.biglietto:not(.is-bonus) h2{top:78.6%}
+.biglietto:not(.is-bonus) .dove{top:85.16%}
+.biglietto:not(.is-bonus) .chiudi{top:95.97%}
+@container (max-width:520px){
+  .biglietto:not(.is-bonus) h2{top:77.74%}
+  .biglietto:not(.is-bonus) .dove{top:84.4%}
+}
 .chiudi:hover{transform:translate(-50%,-50%) scale(1.12)}
 .chiudi:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 
@@ -293,7 +321,7 @@ body{
 
 /* ---------- touch: niente effetto "passaggio del mouse" che resta attaccato ---------- */
 @media (hover:none){
-  .icona:not(.attiva):hover .ico{opacity:0}
+  .icona:not(.attiva):not(.sempre):hover .ico{opacity:0}
   .ico-btn:not(.attiva):hover .ico .fondo{fill:transparent}
   .ico-btn:not(.attiva):hover .ico .barra{opacity:1}
   .ico-btn:not(.attiva):hover .ico .anello{stroke:#c3c3f0}
@@ -319,6 +347,7 @@ body{
     <button class="icona" data-tipo="neve" style="left:4.583%;top:91.85%"  aria-label="Neve" aria-pressed="false"></button>
     <button class="icona" data-tipo="luci" style="left:10%;top:91.85%"     aria-label="Luci" aria-pressed="false"></button>
     <button class="icona" data-tipo="luna" style="left:15.417%;top:91.85%" aria-label="Chiaro di luna" aria-pressed="false"></button>
+    <button class="icona sempre" data-tipo="musica" style="left:85.3%;top:93.2%" aria-label="Musica" aria-pressed="false"></button>
     <button class="bonus" id="btnBonus" aria-label="Bonus"></button>
   </div>
 </div>
@@ -332,6 +361,7 @@ body{
   <button class="ico-btn" data-tipo="neve" aria-label="Neve" aria-pressed="false"></button>
   <button class="ico-btn" data-tipo="luci" aria-label="Luci" aria-pressed="false"></button>
   <button class="ico-btn" data-tipo="luna" aria-label="Chiaro di luna" aria-pressed="false"></button>
+  <button class="ico-btn" data-tipo="musica" aria-label="Musica" aria-pressed="false"></button>
   <button class="pill-bonus solo-mobile" id="mBonus">BONUS</button>
   <button class="scarica" id="btnInstalla" hidden>
     <img src="icona-192.png" alt="" class="scarica-ico">
@@ -350,6 +380,7 @@ body{
     <div class="num" id="numB"></div>
     <div id="mediaB"></div>
     <h2 id="titoloB"></h2>
+    <div class="dove" id="doveB"></div>
     <div class="testo" id="testoB"></div>
     <button class="chiudi" id="chiudi" aria-label="Chiudi"></button>
   </div>
@@ -374,34 +405,36 @@ body{
 /* =========================================================
    ✏️  CONTENUTI — un film per ogni giorno
    poster: immagine della locandina (cartella film/), titolo: nome del film
+   dove: piattaforme · tipo: abbonamento / noleggio / verifica (solo link) · jw: pagina JustWatch Italia
+   (controllate il 1° dicembre 2026 incrociando più fonti: i cataloghi possono cambiare)
    ========================================================= */
 const ANNO = 2026;
 
 const GIORNI = {
-  1:  {poster:"film/1.jpg",  titolo:"Le 5 leggende"},
-  2:  {poster:"film/2.jpg",  titolo:"Love Actually"},
-  3:  {poster:"film/3.jpg",  titolo:"Mamma ho perso l’aereo"},
-  4:  {poster:"film/4.jpg",  titolo:"The Family Man"},
-  5:  {poster:"film/5.jpg",  titolo:"Klaus"},
-  6:  {poster:"film/6.jpg",  titolo:"Die Hard - Trappola di cristallo"},
-  7:  {poster:"film/7.jpg",  titolo:"Elf"},
-  8:  {poster:"film/8.jpg",  titolo:"Edward mani di forbice"},
-  9:  {poster:"film/9.jpg",  titolo:"Parenti serpenti"},
-  10: {poster:"film/10.jpg", titolo:"Nightmare Before Christmas"},
-  11: {poster:"film/11.jpg", titolo:"Falling for Christmas"},
-  12: {poster:"film/12.jpg", titolo:"Gremlins"},
-  13: {poster:"film/13.jpg", titolo:"Miracolo nella 34ª strada"},
-  14: {poster:"film/14.jpg", titolo:"La banda dei Babbi Natale"},
-  15: {poster:"film/15.jpg", titolo:"Canto di Natale di Topolino"},
-  16: {poster:"film/16.jpg", titolo:"Sballati per le feste"},
-  17: {poster:"film/17.jpg", titolo:"Il Grinch"},
-  18: {poster:"film/18.jpg", titolo:"Qualcuno salvi il Natale"},
-  19: {poster:"film/19.jpg", titolo:"Frozen"},
-  20: {poster:"film/20.jpg", titolo:"L’amore non va in vacanza"},
-  21: {poster:"film/21.jpg", titolo:"Big (1988)"},
-  22: {poster:"film/22.jpg", titolo:"Vacanze di Natale ’83"},
-  23: {poster:"film/23.jpg", titolo:"La freccia azzurra"},
-  24: {poster:"film/24.jpg", titolo:"Una poltrona per due"}
+  1:  {poster:"film/1.jpg",  titolo:"Le 5 leggende", dove:["Netflix", "NOW", "Sky Go", "Prime Video"], tipo:"abbonamento", jw:"rise-of-the-guardians"},
+  2:  {poster:"film/2.jpg",  titolo:"Love Actually", dove:["Prime Video"], tipo:"abbonamento", jw:"love-actually"},
+  3:  {poster:"film/3.jpg",  titolo:"Mamma ho perso l’aereo", dove:["Disney+"], tipo:"abbonamento", jw:"home-alone"},
+  4:  {poster:"film/4.jpg",  titolo:"The Family Man", dove:["Prime Video", "Infinity Selection"], tipo:"abbonamento", jw:"the-family-man"},
+  5:  {poster:"film/5.jpg",  titolo:"Klaus", dove:["Netflix"], tipo:"abbonamento", jw:"klaus-i-segreti-del-natale"},
+  6:  {poster:"film/6.jpg",  titolo:"Die Hard - Trappola di cristallo", dove:["Disney+"], tipo:"abbonamento", jw:"die-hard"},
+  7:  {poster:"film/7.jpg",  titolo:"Elf", dove:["Netflix", "Prime Video", "Disney+"], tipo:"abbonamento", jw:"elf"},
+  8:  {poster:"film/8.jpg",  titolo:"Edward mani di forbice", dove:["Disney+"], tipo:"abbonamento", jw:"edward-scissorhands"},
+  9:  {poster:"film/9.jpg",  titolo:"Parenti serpenti", dove:["Prime Video", "MUBI"], tipo:"abbonamento", jw:"parenti-serpenti"},
+  10: {poster:"film/10.jpg", titolo:"Nightmare Before Christmas", dove:["Disney+"], tipo:"abbonamento", jw:"the-nightmare-before-christmas"},
+  11: {poster:"film/11.jpg", titolo:"Falling for Christmas", dove:["Netflix"], tipo:"abbonamento", jw:"falling-for-christmas"},
+  12: {poster:"film/12.jpg", titolo:"Gremlins", dove:["NOW", "Sky Go", "Prime Video"], tipo:"abbonamento", jw:"gremlins"},
+  13: {poster:"film/13.jpg", titolo:"Miracolo nella 34ª strada", dove:["Disney+"], tipo:"abbonamento", jw:"miracle-on-34th-street"},
+  14: {poster:"film/14.jpg", titolo:"La banda dei Babbi Natale", dove:["Netflix", "Infinity"], tipo:"abbonamento", jw:"the-santa-claus-gang"},
+  15: {poster:"film/15.jpg", titolo:"Canto di Natale di Topolino", dove:["Disney+"], tipo:"abbonamento", jw:"mickeys-christmas-carol"},
+  16: {poster:"film/16.jpg", titolo:"Sballati per le feste", dove:["Prime Video", "Apple TV", "Rakuten TV"], tipo:"noleggio", jw:"the-night-before"},
+  17: {poster:"film/17.jpg", titolo:"Il Grinch", dove:["Netflix", "Prime Video"], tipo:"abbonamento", jw:"how-the-grinch-stole-christmas"},
+  18: {poster:"film/18.jpg", titolo:"Qualcuno salvi il Natale", dove:["Netflix"], tipo:"abbonamento", jw:"the-christmas-chronicles"},
+  19: {poster:"film/19.jpg", titolo:"Frozen", dove:["Disney+"], tipo:"abbonamento", jw:"frozen-2013"},
+  20: {poster:"film/20.jpg", titolo:"L’amore non va in vacanza", dove:["Netflix", "Prime Video", "NOW"], tipo:"abbonamento", jw:"the-holiday"},
+  21: {poster:"film/21.jpg", titolo:"Big (1988)", dove:["Disney+"], tipo:"abbonamento", jw:"big"},
+  22: {poster:"film/22.jpg", titolo:"Vacanze di Natale ’83", dove:[], tipo:"verifica", jw:"vacanze-di-natale"},
+  23: {poster:"film/23.jpg", titolo:"La freccia azzurra", dove:[], tipo:"verifica", jw:"la-freccia-azzurra"},
+  24: {poster:"film/24.jpg", titolo:"Una poltrona per due", dove:["Prime Video"], tipo:"abbonamento", jw:"trading-places"}
 };
 
 /* Contenuto del pulsante BONUS: si sblocca quando tutte e 24 le caselle sono aperte */
@@ -523,10 +556,10 @@ function clic(b){
 
 function mostra(g, etichetta, numero){
   g = g || {emoji:'🎁', titolo:'Sorpresa'};
-  $('cornice').src = g.bonus ? 'cornice-bonus.png' : 'cornice.png';
+  $('cornice').src = g.bonus ? 'cornice-bonus.png' : 'cornice-lunga.png';
   $('biglietto').classList.toggle('is-bonus', !!g.bonus);
   if (g.bonus){
-    $('numB').textContent = ''; $('titoloB').textContent = ''; $('testoB').textContent = '';
+    $('numB').textContent = ''; $('titoloB').textContent = ''; $('testoB').textContent = ''; $('doveB').innerHTML = '';
     $('mediaB').innerHTML = `<div class="bonus-testo">
       <h3>${g.titolo}</h3>
       <p class="titoli">${g.lista.map(t => `<span>${t}</span>`).join(', ')}</p>
@@ -540,6 +573,8 @@ function mostra(g, etichetta, numero){
   }
   $('numB').textContent = numero;
   $('titoloB').textContent = g.titolo || '';
+  const etichetta2 = {abbonamento:'Lo trovi su', noleggio:'A noleggio su', verifica:'Dove vederlo:'}[g.tipo];
+  $('doveB').innerHTML = g.tipo ? `<span class="lab">${etichetta2}</span>${(g.dove||[]).map(p => `<span class="pill">${p}</span>`).join('')}${g.jw ? `<a class="jw" href="https://www.justwatch.com/it/film/${g.jw}" target="_blank" rel="noopener">JustWatch ↗</a>` : ''}` : '';
   $('testoB').textContent = g.testo || '';
   $('mediaB').innerHTML = g.poster
     ? `<img class="poster" src="${g.poster}" alt="Locandina: ${g.titolo || ''}">`
@@ -596,8 +631,41 @@ function creaNeve(){
     n.appendChild(f);
   }
 }
+// ---------- musica: "Silent Town Christmas" di DPStudioMusic (Pixabay) in loop, a volume basso ----------
+const Musica = (() => {
+  const audio = new Audio('musica.mp3');
+  audio.loop = true; audio.preload = 'none'; audio.volume = 0;
+  let acceso = false, fade = null;
+  const sfuma = (a, b, ms, fine) => {
+    clearInterval(fade); const t0 = performance.now();
+    fade = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      try { audio.volume = a + (b - a) * k; } catch(e){}
+      if (k === 1){ clearInterval(fade); fine && fine(); }
+    }, 40);
+  };
+  return {
+    avvia(){
+      if (acceso) return; acceso = true;
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => { acceso = false; });
+      sfuma(audio.volume, .45, 900);
+    },
+    ferma(){
+      if (!acceso) return; acceso = false;
+      sfuma(audio.volume, 0, 500, () => { if (!acceso) audio.pause(); });
+    }
+  };
+})();
+// app in background: la musica si ferma e riparte quando si torna
+document.addEventListener('visibilitychange', () => { if (stato.musica) document.hidden ? Musica.ferma() : Musica.avvia(); });
+
 // ---------- icone vettoriali (stati Off / Hover / On) ----------
 const DISEGNO = {
+  musica: `<ellipse class="blu" cx="30" cy="56" rx="7.2" ry="5.6" transform="rotate(-20 30 56)"/>
+           <ellipse class="blu" cx="51" cy="51" rx="7.2" ry="5.6" transform="rotate(-20 51 51)"/>
+           <rect class="blu" x="34.6" y="24" width="3.2" height="32"/><rect class="blu" x="55.6" y="19" width="3.2" height="32"/>
+           <path class="blu" d="M34.6 24 L58.8 19 L58.8 26 L34.6 31 Z"/>`,
   neve: [[26,21],[40,19],[54,23],[17,33],[31,32],[46,33],[61,36],[23,47],[37,45],[52,49],[64,52],[29,60],[44,62],[57,63],[15,51]]
           .map(([x,y],i) => `<circle class="blu" cx="${x}" cy="${y}" r="${i%4===3 ? 2.6 : 3.2}"/>`).join(''),
   luna: `<path class="blu" d="M46 21 A19 19 0 1 0 60 49 A15.5 15.5 0 1 1 46 21 Z"/>`,
@@ -620,14 +688,15 @@ const svgIcona = tipo => `
 document.querySelectorAll('[data-tipo]').forEach(b => b.innerHTML = svgIcona(b.dataset.tipo));
 
 // interruttori
-const stato = Object.assign({neve:false, luci:false, luna:false}, mem.get('opzioni', {}));
-const MSG = {neve:['Nevica! ❄️','Neve spenta'], luci:['Luci accese 💡','Luci spente'], luna:['Luna piena 🌕','Torna lo spicchio 🌙']};
+const stato = Object.assign({neve:false, luci:false, luna:false}, mem.get('opzioni', {}), {musica:false});  // la musica parte solo con un tocco
+const MSG = {neve:['Nevica! ❄️','Neve spenta'], luci:['Luci accese 💡','Luci spente'], luna:['Luna piena 🌕','Torna lo spicchio 🌙'], musica:['Musica 🎶','Musica spenta']};
 function applica(){
   $('neve').style.display = stato.neve ? '' : 'none';
   if (stato.neve && !$('neve').children.length) creaNeve();
   scena.classList.toggle('luci-on', stato.luci);
   document.body.classList.toggle('luci-on', stato.luci);
   scena.classList.toggle('luna-on', stato.luna);
+  stato.musica ? Musica.avvia() : Musica.ferma();
   document.querySelectorAll('[data-tipo]').forEach(b => {
     const on = !!stato[b.dataset.tipo];
     b.classList.toggle('attiva', on); b.setAttribute('aria-pressed', on);

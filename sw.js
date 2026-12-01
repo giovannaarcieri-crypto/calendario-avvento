@@ -1,5 +1,5 @@
 // Funzionamento offline + aggiornamenti sicuri
-const CACHE = 'avvento-v19';
+const CACHE = 'avvento-v20';
 const FILES = [
  "./",
  "apple-touch-icon.png",
@@ -48,6 +48,7 @@ const FILES = [
  "case/luce-8.png",
  "case/luce-9.png",
  "cornice-bonus.png",
+ "cornice-lunga.png",
  "cornice.png",
  "film/1.jpg",
  "film/10.jpg",
@@ -120,6 +121,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // musica: la gestisce il browser (richieste a pezzi), il service worker non la tocca
+  if (req.destination === 'audio' || /\.mp3$/.test(new URL(req.url).pathname) || req.headers.has('range')) return;
   const pagina = req.mode === 'navigate' || req.destination === 'document' || /\.(html|js|webmanifest)$/.test(new URL(req.url).pathname) || new URL(req.url).pathname.endsWith('/');
   if (pagina){
     // pagina e codice: prima la rete (sempre aggiornati), la memoria solo se offline
